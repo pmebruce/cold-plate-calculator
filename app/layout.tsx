@@ -1,3 +1,4 @@
+import Script from "next/script";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
@@ -33,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-Hant">
-      <body>{children}</body>
+      <body>{children}<Script src="/engineering-toolbox/appearance.js?v=1" strategy="afterInteractive" /></body>
     </html>
   );
 }
