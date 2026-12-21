@@ -232,19 +232,19 @@ summary {
   padding: 13px 12px;
   border: 1px solid var(--line);
   border-radius: 17px;
-  background: rgba(6, 20, 29, 0.58);
+  background: #fff;
   cursor: pointer;
-  transition: 160ms ease;
+  transition: border-color 160ms ease;
 }
 
 .fluid-option:hover {
-  border-color: rgba(80, 215, 230, 0.32);
+  border-color: #006459;
 }
 
 .fluid-option.is-selected {
-  border-color: rgba(80, 215, 230, 0.7);
-  background: linear-gradient(145deg, rgba(27, 116, 137, 0.36), rgba(8, 31, 43, 0.58));
-  box-shadow: inset 0 0 0 1px rgba(80, 215, 230, 0.08), 0 9px 24px rgba(0, 0, 0, 0.16);
+  border-color: #006459;
+  background: #e3f5f2;
+  box-shadow: inset 0 0 0 1px #006459;
 }
 
 .fluid-option button[role="radio"] {
@@ -270,7 +270,7 @@ summary {
 }
 
 .fluid-option strong {
-  color: var(--ink);
+  color: #102c40;
   font-size: 15px;
   line-height: 1.25;
 }
@@ -278,7 +278,7 @@ summary {
 .fluid-option small {
   margin-top: 5px;
   overflow: hidden;
-  color: var(--muted);
+  color: #102c40;
   font-size: 10px;
   line-height: 1.35;
   text-overflow: ellipsis;
@@ -317,8 +317,8 @@ summary {
   overflow: hidden;
   border: 1px solid rgba(144, 195, 207, 0.22);
   border-radius: 16px;
-  background: rgba(3, 14, 21, 0.68);
-  transition: 150ms ease;
+  background: #fff;
+  transition: border-color 150ms ease;
 }
 
 .input-shell:focus-within {
@@ -333,7 +333,7 @@ summary {
   outline: 0;
   background: transparent;
   padding: 10px 6px 10px 15px;
-  color: var(--ink);
+  color: #102c40;
   font-size: 21px;
   font-weight: 720;
   font-variant-numeric: tabular-nums;
@@ -345,7 +345,7 @@ summary {
   place-items: center;
   padding: 0 12px;
   border-left: 1px solid rgba(144, 195, 207, 0.13);
-  color: var(--muted);
+  color: #102c40;
   font-size: 12px;
   font-weight: 700;
   white-space: nowrap;
