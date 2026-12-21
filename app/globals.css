@@ -1375,10 +1375,10 @@ footer,.app-footer,.page-footer,.footer-note{font-size:12.96px!important;line-he
 .hero-value p,.hero-value p b{font-size:15.84px!important;line-height:1.6!important}
 @media(max-width:800px){.hero-value>strong,.total-pressure>strong{font-size:46.8px!important}.hero-value,.big,.capacity-value,.temperature-value,.hero-result strong,.hero-result output,.hero-result b{font-size:46.8px!important}}
 /* Compact formulas, substitutions and calculation explanations. */
-:is(.formula-panel,.formula-reference,.formula-section,.calculation-report,.method-panel,.reference,.reference-card,.details,#formulas,.notes-panel){font-size:14px!important;line-height:1.7!important}
-:is(.formula-panel,.formula-reference,.formula-section,.calculation-report,.method-panel,.reference,.reference-card,.details,#formulas,.notes-panel) :is(p,li,div,span,small,code,b,strong,dt,dd,td,th,a){font-size:14px!important;line-height:1.7!important}
-:is(.formula-panel,.formula-reference,.formula-section,.calculation-report,.method-panel,.reference,.details,#formulas,.notes-panel) :is(h2,.panel-heading,.section-heading,.report-heading){font-size:18px!important;line-height:1.5!important}
-:is(.formula-panel,.formula-reference,.formula-section,.calculation-report,.method-panel,.reference,.details,#formulas,.notes-panel) :is(h3,summary,[data-slot="accordion-trigger"],.accordion-trigger,.step-heading){font-size:16px!important;line-height:1.6!important}
+:is(.formula-panel,.formula-reference,.formula-section,.calculation-report,.method-panel,.reference,.reference-card,.details,:where(#formulas),.notes-panel){font-size:14px!important;line-height:1.7!important}
+:is(.formula-panel,.formula-reference,.formula-section,.calculation-report,.method-panel,.reference,.reference-card,.details,:where(#formulas),.notes-panel) :is(p,li,div,span,small,code,b,strong,dt,dd,td,th,a){font-size:14px!important;line-height:1.7!important}
+:is(.formula-panel,.formula-reference,.formula-section,.calculation-report,.method-panel,.reference,.details,:where(#formulas),.notes-panel) :is(h2,.panel-heading,.section-heading,.report-heading){font-size:18px!important;line-height:1.5!important}
+:is(.formula-panel,.formula-reference,.formula-section,.calculation-report,.method-panel,.reference,.details,:where(#formulas),.notes-panel) :is(h3,summary,[data-slot="accordion-trigger"],.accordion-trigger,.step-heading){font-size:16px!important;line-height:1.6!important}
 .formula,.formula-box,.formula-line,.formula-content,.formula-content code,.accordion-body,.equation,.equation b,.inline-eq,.formula-general,.formula-substitution,.formula-result,.property-readout,.property-readout span,.property-readout code,.substitution,.calculation-steps,.calculation-step,.method-notes,.calculation-notes{font-size:14px!important;line-height:1.7!important}
 
 @media(max-width:620px){.result-panel{grid-template-columns:1fr!important}.fluid-option strong{font-size:16px!important}.calculation-step{overflow-wrap:anywhere}}
@@ -1479,4 +1479,69 @@ header.tool-hero h1{font-size:25px!important}
 }
 @media screen and (max-width:360px) {
   .app-shell .temperature-path { grid-template-columns: repeat(2,minmax(0,1fr) 5%) minmax(0,1fr); }
+}
+
+/* Fixed light calculation trace. Use opaque surfaces even before toolbox styles load. */
+html body main.app-shell .calculation-report.panel {
+  color-scheme: light;
+  background: #fff !important;
+  border: 1px solid #c4d6e1 !important;
+  color: #102d40 !important;
+  box-shadow: none;
+}
+html body main.app-shell .calculation-report :is(.calculation-step,.report-status,.calculation-empty) {
+  background: #f1f6f9 !important;
+  border: 1px solid #c5d8e3 !important;
+  box-shadow: none !important;
+}
+html body main.app-shell .calculation-report :is(.report-icon,.step-heading>span,.report-status span,.property-readout) {
+  background: #e5f6f2 !important;
+  color: #00594f !important;
+  border: 1px solid #a4cec7 !important;
+}
+html body main.app-shell .calculation-report :is(.formula-block,.formula-block code,.formula-result) {
+  background: #fff !important;
+}
+html body main.app-shell .calculation-report .formula-block {border:1px solid #c5d8e3!important;gap:7px}
+html body main.app-shell .calculation-report .step-heading {border-bottom-color:#c5d8e3!important}
+html body main.app-shell .calculation-report :is(.report-heading,.step-heading)>div,
+html body main.app-shell .calculation-report :is(.step-body,.property-readout,.formula-block,.calculation-notes)>* {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+html body main.app-shell .calculation-report :is(p,li,code,span,strong,a,.source-note) {
+  font-size:16px !important;
+  line-height:1.6 !important;
+  color:#253f53 !important;
+  opacity:1;
+}
+html body main.app-shell .calculation-report :is(h2,h3,.formula-result,.property-readout code) {
+  color:#102d40 !important;
+  font-weight:700;
+}
+html body main.app-shell .calculation-report h2 {font-size:20px!important}
+html body main.app-shell .calculation-report :is(h3,.formula-result) {font-size:17px!important}
+html body main.app-shell .calculation-report .formula-block code.formula-general,
+html body main.app-shell .calculation-report .property-readout span,
+html body main.app-shell .calculation-report .report-heading p.eyebrow {
+  color:#00594f!important;
+  font-weight:700;
+}
+html body main.app-shell .calculation-report .formula-block code.formula-substitution {color:#344e60!important}
+html body main.app-shell .calculation-report .property-readout {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));
+}
+html body main.app-shell .calculation-report .calculation-notes {
+  background:#fff8eb!important;
+  border:1px solid #e5c38d!important;
+}
+html body main.app-shell .calculation-report .calculation-notes a {color:#00577e!important;text-decoration:underline}
+@media(max-width:600px){
+  html body main.app-shell .calculation-report.panel {padding:14px 10px}
+  .app-shell .calculation-report .calculation-step {padding:14px 10px}
+  .app-shell .calculation-report :is(.formula-block,.property-readout,.calculation-notes){padding:12px 10px}
+  .app-shell .calculation-report .calculation-notes {grid-template-columns:minmax(0,1fr)}
+  .app-shell .calculation-report .source-note {max-width:none;text-align:left}
+  .app-shell .calculation-report .report-heading {gap:10px}
+  .app-shell .calculation-report .report-icon {width:34px;height:34px}
 }
