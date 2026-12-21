@@ -24,7 +24,7 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1,
   viewportFit: "cover",
-  themeColor: "#07131d",
+  themeColor: "#102d40",
 };
 
 export default function RootLayout({
@@ -34,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-Hant">
-      <body>{children}<Script src="/engineering-toolbox/appearance.js?v=2" strategy="afterInteractive" /></body>
+      <body>{children}<Script src="/engineering-toolbox/appearance.js?v=6" strategy="afterInteractive" /></body>
     </html>
   );
 }
