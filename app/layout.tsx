@@ -34,7 +34,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="zh-Hant">
-      <body>{children}<Script src="/engineering-toolbox/appearance.js?v=1" strategy="afterInteractive" /></body>
+      <body>{children}<Script src="/engineering-toolbox/appearance.js?v=2" strategy="afterInteractive" /></body>
     </html>
   );
 }
