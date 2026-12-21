@@ -1413,3 +1413,70 @@ header.tool-hero h1{font-size:28px!important;line-height:1.25!important}
 header.tool-hero h1{font-size:25px!important}
 .tool-home-link,.tool-install{font-size:15px!important}
 }
+
+/* Cold plate results: align mobile type with the fan/filter working point. */
+@media screen {
+  .app-shell {
+    --cp-label: 17px;
+    --cp-detail: 16px;
+    --cp-reading: 22px;
+    --cp-primary: 46px;
+  }
+  html body main.app-shell header.tool-hero {
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+  .app-shell .result-panel .result-label strong,
+  .app-shell .temperature-path > div > span,
+  .app-shell .diagnostic-item > span,
+  .app-shell .number-field .field-label {
+    font-size: var(--cp-label) !important;
+    font-weight: 650;
+    line-height: 1.45 !important;
+    letter-spacing: normal;
+  }
+  .app-shell .result-label small {
+    font-size: var(--cp-detail) !important;
+    font-weight: 400;
+    line-height: 1.55 !important;
+    margin-top: 2px;
+  }
+  .app-shell .result-panel .result-card .temperature-value {
+    font-size: var(--cp-primary) !important;
+    letter-spacing: -.035em;
+    line-height: 1.2 !important;
+    margin-top: 12px;
+    font-weight: 750;
+  }
+  .app-shell .temperature-value span {
+    font-size: var(--cp-label) !important;
+    margin-left: 6px;
+    vertical-align: baseline;
+  }
+  .app-shell .temperature-path strong,
+  .app-shell .diagnostic-item strong {
+    font-size: var(--cp-reading) !important;
+    font-weight: 700;
+    line-height: 1.35;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+  .app-shell .temperature-path {
+    grid-template-columns: repeat(2,minmax(0,1fr) 8%) minmax(0,1fr);
+    gap: 4px;
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .app-shell .diagnostic-item { padding: 14px 12px; }
+  .app-shell .result-panel .result-card { min-height: auto; }
+}
+@media screen and (max-width:760px) {
+  .app-shell { --cp-primary: 38px; }
+  .app-shell .result-panel .result-card { padding: 16px 18px; }
+}
+@media screen and (max-width:360px) {
+  .app-shell .temperature-path { grid-template-columns: repeat(2,minmax(0,1fr) 5%) minmax(0,1fr); }
+}
