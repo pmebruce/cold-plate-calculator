@@ -76,6 +76,9 @@ type ValidCalculation = {
   convectionRise: number;
   iterations: number;
   regime: "層流" | "過渡流" | "紊流";
+  heatFlux: number;
+  wallScreen: number;
+  phaseWarning: boolean;
   warnings: string[];
 };
 
@@ -242,7 +245,7 @@ function incomingFluid() {
       conc < 0 || conc > 60 || rho <= 0 || rho > 2000 || mu <= 0 || mu > 100 ||
       cp <= 0 || cp > 10000 || k <= 0 || k > 5) return null;
   const name = kind === "Water" ? "水" : (kind === "MEG" ? "EG" : "PG") + " " + conc + " wt%";
-  return {name,temp,rho,mu,cp,k};
+  return {kind,name,temp,rho,mu,cp,k};
 }
 type ImportedFluid = NonNullable<ReturnType<typeof incomingFluid>>;
 
@@ -364,9 +367,22 @@ function calculate(inputs: Inputs, fluidKey: FluidKey, imported: ImportedFluid |
       `液體均溫超出 ${fluid.range[0]}～${fluid.range[1]}°C 物性表範圍，已用邊界值估算。`,
     );
   }
-  if (outletTemp >= fluid.boilingPoint - 3) {
-    warnings.push("出口液溫接近常壓沸點；本模型未納入系統壓力與沸騰。");
+  // Uniform heat flux and constant mean h give a screening value, not a local hot spot.
+  const heatFlux = heatLoss / wettedArea;
+  const wallScreen = outletTemp + convectionRise;
+  if (![heatFlux,wallScreen,plateAverage,outletTemp,reynolds,prandtl,heatTransferCoefficient].every(Number.isFinite))
+    return {valid:false, errors:["超出可計算範圍，請檢查功率、流量和尺寸。"]};
+  const boiling = imported ? (imported.kind === "Water" ? 100 : null) : fluid.boilingPoint;
+  const phaseWarning = boiling === null || wallScreen >= boiling - 3;
+  if (boiling === null) {
+    warnings.unshift("匯入溶液未提供沸點，無法判定單相適用性。請依實際濃度及局部絕對壓力核對飽和溫度。");
+  } else if (phaseWarning) {
+    const location = outletTemp >= boiling - 3 ? "出口液溫" :
+      plateAverage >= boiling - 3 ? "平均壁溫" : "出口壁溫估值";
+    warnings.unshift(`${location}接近或超過常壓沸點 ${boiling}°C（預警帶 3 K）。請依局部絕對壓力核對飽和溫度。出口液溫偏低仍可能發生局部沸騰，本單相估值不可直接定案。`);
   }
+  if ((imported ? imported.kind === "Water" : fluidKey === "water") && inletTemp <= 0)
+    warnings.unshift("純水入口達到或低於常壓冰點，請確認液態假設。");
   if (length / hydraulicDiameter < 10) {
     warnings.push("L/Dh 小於 10，入口區效應可能使實際對流係數不同。");
   }
@@ -379,6 +395,7 @@ function calculate(inputs: Inputs, fluidKey: FluidKey, imported: ImportedFluid |
 
   return {
     valid: true,
+    heatFlux, wallScreen, phaseWarning,
     plateAverage,
     outletTemp,
     heatLoss,
@@ -704,7 +721,7 @@ export default function Home() {
                   </span>
                   <span>
                     <strong>冷板平均溫度</strong>
-                    <small>流道壁面均溫估算</small>
+                    <small>{result.phaseWarning ? "請核對單相假設" : "流道壁面均溫估算"}</small>
                   </span>
                 </div>
                 <TemperatureValue value={result.plateAverage} />
@@ -762,6 +779,8 @@ export default function Home() {
                 </div>
               </section>
 
+              <p>平均熱通量 {formatEngineering(result.heatFlux / 1000)} kW/m² · 出口壁溫篩估 {formatNumber(result.wallScreen, 1)}°C</p>
+              <small>熱通量按損耗除以四壁濕周面積。以均勻熱通量和固定 h 估算出口壁溫，未解析局部熱點。</small>
               {result.warnings.length > 0 && (
                 <section className="warning-card">
                   <AlertTriangle size={19} aria-hidden="true" />
@@ -806,7 +825,7 @@ export default function Home() {
             <div className="report-status">
               <span>{imported?.name ?? FLUIDS[fluid].formula}</span>
               <span>{result.regime}</span>
-              <span>物性取自 {formatNumber(result.meanFluidTemp, 2)}°C</span>
+              <span>物性取自 {formatNumber(imported?.temp ?? result.meanFluidTemp, 2)}°C</span>
               <span>數值即時更新</span>
             </div>
 
